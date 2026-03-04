@@ -1,14 +1,67 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+  <title>YouTube Video Downloader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="/style.css" rel="stylesheet">
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
+  <main class="layout">
+    <section class="card">
+      <header class="hero">
+        <p class="badge">FAST DOWNLOAD</p>
+        <h1>YouTube 영상 다운로드</h1>
+        <p class="sub">
+          URL을 입력한 뒤 포맷과 화질을 선택하고 바로 다운로드하세요.
+        </p>
+      </header>
+
+      <form id="download-form" class="download-form">
+        <label for="url" class="label">YouTube URL</label>
+        <div class="input-row">
+          <input
+            id="url"
+            name="url"
+            type="url"
+            placeholder="https://www.youtube.com/watch?v=..."
+            required
+          />
+          <button id="download-btn" type="submit">다운로드</button>
+        </div>
+
+        <div class="option-grid">
+          <div class="option-item">
+            <label for="format" class="label">포맷</label>
+            <select id="format" name="format">
+              <option value="video" selected>영상 (MP4)</option>
+              <option value="mp3">음원 (MP3)</option>
+            </select>
+          </div>
+
+          <div class="option-item">
+            <label for="quality" class="label">화질</label>
+            <select id="quality" name="quality">
+              <option value="best" selected>최고 화질</option>
+              <option value="1080">1080p</option>
+              <option value="720">720p</option>
+              <option value="480">480p</option>
+            </select>
+          </div>
+        </div>
+      </form>
+
+      <p id="status" class="status idle">대기 중</p>
+
+      <footer class="notice">
+        저작권이 있는 콘텐츠는 권리자 허용 범위 내에서만 사용하세요.
+      </footer>
+    </section>
+  </main>
+
   <script defer type="text/javascript" src="/main.js"></script>
 </body>
 </html>
